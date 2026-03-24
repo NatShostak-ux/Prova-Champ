@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champion — Digital Distribution Evolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg-main: #FAFAFB;
+  --bg-card: #FFFFFF;
+  --bg-ice: #F0F2F5;
+  --bg-lavender: #EBE8F3;
+  --gold: #C5A028;
+  --gold-light: rgba(197, 160, 40, 0.05);
+  --gold-glow: rgba(197, 160, 40, 0.3);
+  --gold-border: rgba(197, 160, 40, 0.25);
+  --title: #1A1B1F;
+  --body: #4A4A4A;
+  --muted: #A0A0A0;
+  --border: #E0E0E0;
+  --border-light: #ECECEC;
+  --green: #3B8C5E;
+  --green-bg: rgba(59, 140, 94, 0.07);
+  --amber: #B8860B;
+  --amber-bg: rgba(184, 134, 11, 0.07);
+  --red: #C0392B;
+  --red-bg: rgba(192, 57, 43, 0.07);
+  --white: #FFFFFF;
+  --frost: rgba(255,255,255,0.80);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.05);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.07);
+  --shadow-gold: 0px 8px 20px rgba(197, 160, 40, 0.3);
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  background: var(--bg-main);
+  color: var(--body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══════════ TYPOGRAPHY ═══════════ */
+h1, h2, h3 {
+  font-family: 'Marcellus', serif;
+  color: var(--title);
+}
+
+/* ═══════════ NAV — Soft Glassmorphism ═══════════ */
+nav {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  background: var(--frost);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-light);
+  transition: all .3s var(--ease);
+}
+nav.scrolled {
+  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--gold-border);
+}
+.nav-inner {
+  max-width: 1400px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 64px;
+}
+.nav-logo {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.nav-brand {
+  font-family: 'Marcellus', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--title);
+}
+.nav-brand span {
+  color: var(--muted); font-family: 'Outfit', sans-serif;
+  font-weight: 400; font-size: 0.78rem; margin-left: 14px;
+  letter-spacing: 0.03em; text-transform: none;
+}
+.nav-links { display: flex; gap: 0; }
+.nav-links a {
+  color: var(--muted); text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 22px 16px;
+  position: relative;
+  transition: color .3s var(--ease);
+}
+.nav-links a::before {
+  content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 0; background: var(--gold);
+  transition: height .3s var(--ease); opacity: 0;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 0; left: 16px; right: 16px;
+  height: 2px; background: var(--gold); transform: scaleX(0);
+  transition: transform .3s var(--ease);
+}
+.nav-links a:hover { color: var(--title); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-links a.active {
+  color: var(--gold);
+  background: var(--gold-light);
+}
+.nav-links a.active::after { transform: scaleX(1); }
+
+/* ═══════════ HERO ═══════════ */
+.hero {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+  background: linear-gradient(170deg, var(--bg-main) 0%, var(--bg-ice) 40%, var(--bg-lavender) 100%);
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(197,160,40,0.025) 0px, rgba(197,160,40,0.025) 1px, transparent 1px, transparent 140px),
+    repeating-linear-gradient(0deg, rgba(197,160,40,0.025) 0px, rgba(197,160,40,0.025) 1px, transparent 1px, transparent 140px);
+}
+.hero-content {
+  position: relative; text-align: center; max-width: 880px; padding: 0 40px;
+}
+.hero-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 36px;
+  display: inline-flex; align-items: center; gap: 14px;
+}
+.hero-tag::before, .hero-tag::after {
+  content: ''; width: 44px; height: 1px; background: var(--gold);
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  line-height: 1.12; margin-bottom: 28px;
+  color: var(--title);
+}
+.hero p {
+  font-size: 1.1rem; line-height: 1.7; color: var(--body);
+  max-width: 640px; margin: 0 auto 48px;
+  font-weight: 300;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--gold);
+  padding: 14px 40px; border-radius: 4px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase; text-decoration: none;
+  border: 2px solid var(--gold);
+  transition: all .3s var(--ease);
+}
+.hero-cta:hover {
+  background: var(--gold); color: var(--white);
+  box-shadow: var(--shadow-gold);
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  color: var(--muted); font-size: 0.68rem; text-transform: uppercase;
+  letter-spacing: 0.15em; text-align: center;
+  animation: pulse 2s infinite;
+}
+.hero-scroll::after {
+  content: '↓'; display: block; font-size: 1.2rem; margin-top: 8px; color: var(--gold);
+}
+@keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: .75; } }
+
+/* ═══════════ SECTIONS ═══════════ */
+section { padding: 120px 40px; position: relative; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+.section-tag {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  line-height: 1.18; margin-bottom: 18px;
+  color: var(--title);
+}
+.section-subtitle {
+  font-size: 1.02rem; line-height: 1.7; color: var(--body);
+  max-width: 700px; margin-bottom: 56px;
+  font-weight: 300;
+}
+.section-divider {
+  width: 56px; height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 12px 0 0;
+}
+
+/* ═══════════ GOAL CARDS ═══════════ */
+.goals-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  margin-top: 48px;
+}
+.goal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 40px 32px;
+  position: relative; overflow: hidden;
+  transition: all .3s var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+.goal-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+.goal-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px; background: var(--gold);
+  opacity: 0; transition: opacity .3s var(--ease);
+}
+.goal-card:hover::before { opacity: 1; }
+.goal-number {
+  font-family: 'Marcellus', serif;
+  font-size: 3rem; color: var(--bg-ice);
+  position: absolute; top: 14px; right: 22px;
+}
+.goal-card h3 {
+  font-size: 1.15rem; letter-spacing: 0.04em;
+  margin-bottom: 14px; color: var(--title);
+  text-transform: none;
+}
+.goal-card p { font-size: 0.9rem; line-height: 1.65; color: var(--body); }
+.goal-metric {
+  margin-top: 20px; padding-top: 14px;
+  border-top: 1px solid var(--border-light);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem; color: var(--gold); font-weight: 500;
+}
+
+/* ═══════════ ALT SECTION ═══════════ */
+.section-alt {
+  background: linear-gradient(180deg, var(--bg-ice) 0%, var(--bg-main) 100%);
+}
+
+/* ═══════════ GAPS ═══════════ */
+.gaps-wrapper { margin-top: 48px; }
+.gap-row {
+  display: flex; gap: 20px; align-items: stretch;
+  margin-bottom: 16px;
+}
+.gap-label {
+  min-width: 200px; padding: 24px;
+  background: var(--bg-card);
+  border-left: 3px solid var(--gold);
+  border-radius: 4px;
+  display: flex; flex-direction: column; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.gap-label h4 {
+  font-family: 'Marcellus', serif;
+  font-size: 0.95rem; color: var(--title);
+  letter-spacing: 0.03em;
+}
+.gap-label span {
+  font-size: 0.72rem; color: var(--red); margin-top: 4px;
+  font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
+}
+.gap-content {
+  flex: 1; padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  font-size: 0.9rem; line-height: 1.65; color: var(--body);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ═══════════ SCENARIOS OVERVIEW ═══════════ */
+.scenarios-overview {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  margin-top: 48px;
+}
+.scenario-preview {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 32px 24px;
+  cursor: pointer;
+  transition: all .3s var(--ease);
+  position: relative; overflow: hidden;
+  text-decoration: none; color: inherit; display: block;
+  box-shadow: var(--shadow-sm);
+}
+.scenario-preview:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+.scenario-preview::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(235,232,243,0.5) 0%, transparent 60%);
+  opacity: 0; transition: opacity .3s var(--ease);
+  pointer-events: none;
+}
+.scenario-preview:hover::after { opacity: 1; }
+.scenario-preview .s-num {
+  font-family: 'Marcellus', serif;
+  font-size: 2.4rem; color: var(--bg-ice);
+  margin-bottom: 10px; position: relative; z-index: 1;
+}
+.scenario-preview h3 {
+  font-family: 'Marcellus', serif;
+  font-size: 1rem; letter-spacing: 0.03em; margin-bottom: 12px;
+  color: var(--title); text-transform: none;
+  position: relative; z-index: 1;
+}
+.scenario-preview p {
+  font-size: 0.82rem; line-height: 1.55; color: var(--body);
+  position: relative; z-index: 1;
+}
+.speed-tag {
+  display: inline-block; margin-top: 16px;
+  padding: 4px 14px; border-radius: 20px;
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.04em;
+  position: relative; z-index: 1;
+}
+.speed-fast { background: var(--green-bg); color: var(--green); }
+.speed-slow { background: var(--amber-bg); color: var(--amber); }
+
+/* ═══════════ SCENARIO DETAIL ═══════════ */
+.scenario-detail {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 52px 48px;
+  margin-bottom: 32px; position: relative;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.scenario-detail::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.sd-s1::before { background: var(--green); }
+.sd-s2::before { background: var(--amber); }
+.sd-s3::before { background: #4A7FBF; }
+.sd-s4::before { background: linear-gradient(90deg, var(--gold), #8B6914); }
+
+.sd-header {
+  display: flex; align-items: flex-start; gap: 24px; margin-bottom: 32px;
+}
+.sd-number {
+  font-family: 'Marcellus', serif;
+  font-size: 3.5rem; line-height: 1;
+  color: var(--bg-ice);
+}
+.sd-header h3 {
+  font-size: 1.45rem; letter-spacing: 0.04em;
+  margin-bottom: 8px; text-transform: none;
+}
+.sd-header p {
+  font-size: 0.92rem; line-height: 1.65; color: var(--body);
+  max-width: 700px;
+}
+.sd-columns {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+  margin-top: 28px;
+}
+.sd-col h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.1em; margin-bottom: 18px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border-light);
+}
+.sd-col.advantages h4 { color: var(--green); }
+.sd-col.risks h4 { color: var(--red); }
+.sd-col ul { list-style: none; }
+.sd-col li {
+  font-size: 0.88rem; line-height: 1.6; color: var(--body);
+  padding: 10px 0 10px 26px; position: relative;
+  border-bottom: 1px solid var(--border-light);
+}
+.sd-col li:last-child { border-bottom: none; }
+.sd-col.advantages li::before {
+  content: '✓'; position: absolute; left: 0; top: 10px;
+  color: var(--green); font-weight: 700;
+}
+.sd-col.risks li::before {
+  content: '⚠'; position: absolute; left: 0; top: 10px;
+  color: var(--red); font-size: 0.85rem;
+}
+.sd-recommendation {
+  margin-top: 28px; padding: 20px 24px;
+  background: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.88rem; line-height: 1.65; color: var(--body);
+}
+.sd-recommendation strong { color: var(--gold); font-weight: 700; }
+
+/* ═══════════ MATRIX ═══════════ */
+.matrix-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto; margin-top: 48px;
+}
+.matrix-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 0.84rem;
+}
+.matrix-table thead th {
+  padding: 18px 14px; text-align: center;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600; font-size: 0.74rem;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--gold);
+  background: var(--bg-ice);
+  border-bottom: 2px solid var(--border);
+}
+.matrix-table thead th:first-child { text-align: left; padding-left: 24px; }
+.matrix-table tbody td {
+  padding: 14px; text-align: center;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--body);
+}
+.matrix-table tbody td:first-child {
+  text-align: left; padding-left: 24px;
+  font-weight: 500; color: var(--title);
+  font-size: 0.82rem;
+}
+.matrix-table tbody tr:hover td { background: rgba(197,160,40,0.02); }
+.m-good { color: var(--green) !important; font-weight: 600; }
+.m-warn { color: var(--amber) !important; font-weight: 500; }
+.m-bad { color: var(--red) !important; font-weight: 500; }
+
+/* ═══════════ PATHS ═══════════ */
+.paths-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+  margin-top: 48px;
+}
+.path-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 44px 36px;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+  transition: all .3s var(--ease);
+}
+.path-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.path-card.recommended {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 4px rgba(197,160,40,0.08), var(--shadow-sm);
+}
+.path-badge {
+  position: absolute; top: -12px; right: 24px;
+  background: var(--gold); color: var(--white);
+  padding: 5px 18px; border-radius: 3px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.path-card h3 {
+  font-size: 1.3rem; letter-spacing: 0.04em;
+  margin-bottom: 6px; text-transform: none;
+}
+.path-card .path-sub {
+  font-size: 0.8rem; color: var(--gold); margin-bottom: 20px;
+  font-weight: 600; letter-spacing: 0.03em;
+}
+.path-card p {
+  font-size: 0.9rem; line-height: 1.65; color: var(--body);
+  margin-bottom: 14px;
+}
+.path-card .best-if {
+  margin-top: 20px; padding: 16px 20px;
+  background: var(--bg-ice);
+  border-radius: 4px;
+  font-size: 0.85rem; color: var(--body); line-height: 1.6;
+}
+.path-card .best-if strong { color: var(--gold); }
+
+.principle-box {
+  margin-top: 52px; padding: 40px 44px;
+  background: var(--bg-card);
+  border: 1px solid var(--gold-border);
+  border-radius: 4px; text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.principle-box p {
+  font-family: 'Marcellus', serif;
+  font-size: 1.2rem; line-height: 1.55;
+  color: var(--title); letter-spacing: 0.02em;
+}
+.principle-box p em {
+  color: var(--gold); font-style: normal;
+}
+
+/* ═══════════ PERSPECTIVES ═══════════ */
+.perspectives-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  margin-top: 48px;
+}
+.perspective-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px; padding: 32px 28px;
+  transition: all .3s var(--ease);
+  box-shadow: var(--shadow-sm);
+}
+.perspective-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--gold);
+}
+.perspective-icon {
+  width: 44px; height: 44px; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.25rem; margin-bottom: 18px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+}
+.perspective-card h4 {
+  font-family: 'Marcellus', serif;
+  font-size: 0.95rem; margin-bottom: 12px;
+  color: var(--title); letter-spacing: 0.02em;
+}
+.perspective-card p {
+  font-size: 0.84rem; line-height: 1.6; color: var(--body);
+}
+
+/* ═══════════ FOOTER ═══════════ */
+footer {
+  padding: 52px 40px; text-align: center;
+  border-top: 1px solid var(--border);
+  background: var(--bg-ice);
+}
+footer p {
+  font-size: 0.76rem; color: var(--muted);
+  letter-spacing: 0.04em;
+}
+footer .brand {
+  font-family: 'Marcellus', serif;
+  color: var(--gold); font-size: 0.88rem;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 1024px) {
+  .goals-grid, .scenarios-overview { grid-template-columns: repeat(2, 1fr); }
+  .sd-columns, .paths-grid { grid-template-columns: 1fr; }
+  .perspectives-grid { grid-template-columns: repeat(2, 1fr); }
+  .matrix-table { font-size: 0.75rem; }
+  .matrix-table thead th, .matrix-table tbody td { padding: 10px 8px; }
+  .nav-links a { padding: 22px 10px; font-size: 0.68rem; }
+}
+@media (max-width: 768px) {
+  section { padding: 80px 20px; }
+  .goals-grid, .scenarios-overview, .perspectives-grid { grid-template-columns: 1fr; }
+  .gap-row { flex-direction: column; }
+  .gap-label { min-width: auto; }
+  .scenario-detail { padding: 32px 24px; }
+  .nav-links { display: none; }
+}
+
+/* ═══════════ ANIMATIONS ═══════════ */
+.fade-up {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand"><img src="data:image/jpeg;base64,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" alt="Champion" class="nav-logo"><span>Digital Distribution Evolution</span></div>
+    <div class="nav-links">
+      <a href="#ambitions">Ambitions</a>
+      <a href="#gaps">Gaps</a>
+      <a href="#scenarios">Scenarios</a>
+      <a href="#details">Deep Dive</a>
+      <a href="#matrix">Comparison</a>
+      <a href="#paths">Recommendation</a>
+      <a href="#nextsteps">Next Steps</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Prepared by ARAD Digital</div>
+    <h1>Digital Distribution<br>Evolution Plan</h1>
+    <p>Strategic scenarios and recommendations for Champion's European digital distribution transformation — from fragmented channels to a unified, brand-governed ecosystem.</p>
+    <a href="#ambitions" class="hero-cta">Explore the Strategy →</a>
+  </div>
+  <div class="hero-scroll">Scroll to begin</div>
+</section>
+
+<!-- 1. STRATEGIC AMBITIONS -->
+<section id="ambitions">
+  <div class="container">
+    <div class="section-tag fade-up">01 — Strategic Ambitions</div>
+    <h2 class="section-title fade-up">Where Champion Wants to Go</h2>
+    <p class="section-subtitle fade-up">Champion has defined an ambitious three-year expansion roadmap (2026–2028) built around three primary growth objectives that require a fundamental evolution of its digital distribution infrastructure.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="goals-grid">
+      <div class="goal-card fade-up">
+        <div class="goal-number">01</div>
+        <h3>Marketplace Expansion Across Europe</h3>
+        <p>Activate several new marketplace channels — including About You, Allegro, Decathlon, Otto, Bol, ASOS, Veepee/Privalia, and others — to capture significant untapped top-line sales across the European e-commerce landscape.</p>
+        <div class="goal-metric">Target: 15 marketplace channels → 13 markets</div>
+      </div>
+      <div class="goal-card fade-up">
+        <div class="goal-number">02</div>
+        <h3>Zalando Partner Program Growth</h3>
+        <p>Accelerate the Zalando Partner Program (3P model) to compensate for declining wholesale volumes and establish it as the dominant Zalando channel, driving incremental sales beyond the current wholesale ceiling.</p>
+        <div class="goal-metric">Goal: 3P to surpass Wholesale within 2–3 years</div>
+      </div>
+      <div class="goal-card fade-up">
+        <div class="goal-number">03</div>
+        <h3>Champion.com E-Commerce — 3× Revenue</h3>
+        <p>Triple own e-commerce revenue through a structural step change in how Champion.com is positioned, managed, and supported — from traffic and merchandising to logistics and checkout experience.</p>
+        <div class="goal-metric">Target: 3× e-commerce revenue by 2028</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. GAPS & CRITICALITIES -->
+<section id="gaps" class="section-alt">
+  <div class="container">
+    <div class="section-tag fade-up">02 — Current Gaps</div>
+    <h2 class="section-title fade-up">Why the Current Setup Cannot Deliver</h2>
+    <p class="section-subtitle fade-up">Champion's current digital distribution is structurally fragmented: three separate channels, three different commercial models, and three separate stock locations — with no solid D2C logistics infrastructure directly governed by Champion.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="gaps-wrapper">
+      <div class="gap-row fade-up">
+        <div class="gap-label">
+          <h4>D2C Logistics &amp; Operations</h4>
+          <span>Critical Gap</span>
+        </div>
+        <div class="gap-content">
+          Champion currently lacks a directly-governed B2C logistics infrastructure that could serve multiple channels at scale. Three separate stock locations (T-Log for e-commerce, ZFS for Zalando PP, B2B warehouse for Amazon Vendor) create operational inefficiencies, block stock synergy, and prevent scalability.
+        </div>
+      </div>
+      <div class="gap-row fade-up">
+        <div class="gap-label">
+          <h4>Financial &amp; Fiscal Structure</h4>
+          <span>Structural Constraint</span>
+        </div>
+        <div class="gap-content">
+          The ability to act as merchant of record across all channels (including Champion.com) is essential but confirmed as unavailable until at least end of 2026. An external partner currently manages both the merchant-of-record function and 3PL for Champion.com — a critical limitation on the brand's direct consumer relationship.
+        </div>
+      </div>
+      <div class="gap-row fade-up">
+        <div class="gap-label">
+          <h4>Organization &amp; Talent</h4>
+          <span>Scale Limitation</span>
+        </div>
+        <div class="gap-content">
+          The current organizational structure is not scalable. Expansion requires dedicated channel experts (marketplaces, e-commerce), catalog/listing management, online merchandising, digital advertising, project management, middleware/tech connectors, content production — plus cross-functional alignment from logistics, finance, and marketing.
+        </div>
+      </div>
+      <div class="gap-row fade-up">
+        <div class="gap-label">
+          <h4>Technology &amp; Data</h4>
+          <span>Infrastructure Gap</span>
+        </div>
+        <div class="gap-content">
+          The existing tech stack is unstable, rigid, and not scalable. A modern, integrated ecosystem is needed — connecting all marketplace and e-commerce channels (via Shopify or equivalent) to PIM, OMS, ERP, and D2C logistics systems — with robust data integration for continuous performance analysis and agile decision-making.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SCENARIOS OVERVIEW -->
+<section id="scenarios">
+  <div class="container">
+    <div class="section-tag fade-up">03 — Four Scenarios</div>
+    <h2 class="section-title fade-up">Possible Evolution Paths</h2>
+    <p class="section-subtitle fade-up">Four distinct strategic scenarios have been identified for Champion to evolve its digital distribution model. Each reflects a different balance of speed, control, investment, and risk.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="scenarios-overview">
+      <a href="#detail-s1" class="scenario-preview fade-up">
+        <div class="s-num">S1</div>
+        <h3>Wholesale Distribution Partner</h3>
+        <p>Sell stock to a wholesale partner (e.g., Pattern) who manages all channel operations, logistics, and returns on Champion's behalf.</p>
+        <span class="speed-tag speed-fast">⚡ 6–9 months</span>
+      </a>
+      <a href="#detail-s2" class="scenario-preview fade-up">
+        <div class="s-num">S2</div>
+        <h3>Full Outsourcing Partner</h3>
+        <p>Place stock on consignment with an outsourcing partner (e.g., Luzern) who manages all sales, fulfillment, and marketplace operations.</p>
+        <span class="speed-tag speed-fast">⚡ 6–9 months</span>
+      </a>
+      <a href="#detail-s3" class="scenario-preview fade-up">
+        <div class="s-num">S3</div>
+        <h3>Direct Governance + ZEOS</h3>
+        <p>Champion governs all channels directly (as merchant of record) and outsources physical fulfillment to ZEOS across Europe.</p>
+        <span class="speed-tag speed-slow">🕐 1–2 years</span>
+      </a>
+      <a href="#detail-s4" class="scenario-preview fade-up">
+        <div class="s-num">S4</div>
+        <h3>Full D2C Ecosystem</h3>
+        <p>Consolidate B2B and B2C stock into a single pooled inventory through a fully connected own 3PL fulfillment network.</p>
+        <span class="speed-tag speed-slow">🕐 2–3+ years</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. SCENARIO DETAILS -->
+<section id="details" class="section-alt">
+  <div class="container">
+    <div class="section-tag fade-up">04 — Scenario Deep Dive</div>
+    <h2 class="section-title fade-up">Each Scenario in Detail</h2>
+    <p class="section-subtitle fade-up">A one-page analysis of each path — including operational model, key advantages, risks, and recommended application.</p>
+    <div class="section-divider fade-up"></div>
+
+    <!-- S1 -->
+    <div class="scenario-detail sd-s1 fade-up" id="detail-s1">
+      <div class="sd-header">
+        <div class="sd-number">S1</div>
+        <div>
+          <h3>Wholesale Distribution Partner (e.g., Pattern)</h3>
+          <p>Champion sells stock to a wholesale distribution partner at an agreed price. The partner purchases inventory, manages all channel operations, logistics, and returns across all marketplaces — using their own existing seller accounts.</p>
+        </div>
+      </div>
+      <div class="sd-columns">
+        <div class="sd-col advantages">
+          <h4>Key Advantages</h4>
+          <ul>
+            <li>Fastest activation: all 10+ marketplace channels could be live within 6–9 months — up to 3–4× faster than any direct model</li>
+            <li>No logistics infrastructure, channel specialists, or new technology integration required during the transition</li>
+            <li>Return costs, excess stock, and negative P&L risk shift to the partner (key condition to verify in negotiations)</li>
+            <li>Immediate top-line contribution across all channels</li>
+            <li>Short-term margin advantage: agreed wholesale price may yield better net margin than early-stage direct operations</li>
+          </ul>
+        </div>
+        <div class="sd-col risks">
+          <h4>Key Risks &amp; Limitations</h4>
+          <ul>
+            <li>High strategic dependency: partner controls pricing, assortment, and channel decisions based on their own P&L</li>
+            <li>Channel exit risk if a market becomes unprofitable for the partner</li>
+            <li>Zero internal capability development — full restart required when insourcing</li>
+            <li>Data opacity: limited access to granular sell-out data, consumer behavior, and channel analytics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sd-recommendation">
+        <strong>→ Recommended application:</strong> Apply selectively for D2C marketplace channels with high return risk. Maintain direct governance of strategic B2B channels (Zalando Wholesale, Amazon Vendor). Requires detailed check of conditions with Pattern on returns, costs, timings, and channel coverage.
+      </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="scenario-detail sd-s2 fade-up" id="detail-s2">
+      <div class="sd-header">
+        <div class="sd-number">S2</div>
+        <div>
+          <h3>Full Outsourcing Partner (e.g., Luzern)</h3>
+          <p>Champion retains stock ownership (consignment model) and delegates all sales, logistics, marketplace management, and e-commerce operations to a full outsourcing partner who manages stores across all platforms.</p>
+        </div>
+      </div>
+      <div class="sd-columns">
+        <div class="sd-col advantages">
+          <h4>Key Advantages</h4>
+          <ul>
+            <li>Fast channel activation leveraging the partner's existing operational infrastructure</li>
+            <li>Single operational vendor for both e-commerce and marketplace channels</li>
+            <li>Internal bandwidth freed to focus on structural priorities (stock management, tech, operating model)</li>
+            <li>Marketplace reputation protection: launching under the partner's seller account avoids early-performance reputational risk</li>
+          </ul>
+        </div>
+        <div class="sd-col risks">
+          <h4>Key Risks &amp; Limitations</h4>
+          <ul>
+            <li>Least data visibility of all models: multi-brand seller accounts structurally limit transparency</li>
+            <li>Full cost exposure remains on Champion: warehouse fees, shipping, returns, refurbishment — all invoiced directly</li>
+            <li>Stock and return risk 100% on Champion (consignment model)</li>
+            <li>Partner incentives (volume = commission) misaligned with brand and margin priorities</li>
+            <li>1P presence on Amazon Vendor / Zalando Wholesale likely cited as a constraint on the partner's DTC performance</li>
+            <li>No capability development; full restart upon insourcing</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sd-recommendation">
+        <strong>→ Recommended application:</strong> Valid only as a time-limited bridge under very specific conditions — delayed internal readiness, reputation protection, or when the objective is operational activation rather than strategic optimization. Not a viable long-term strategy for any priority channel.
+      </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="scenario-detail sd-s3 fade-up" id="detail-s3">
+      <div class="sd-header">
+        <div class="sd-number">S3</div>
+        <div>
+          <h3>Direct Governance + ZEOS by Zalando</h3>
+          <p>Champion directly governs all new marketplace channels (as merchant of record) and outsources physical fulfillment to ZEOS across Europe. For Champion.com, a specialist partner (ESW) manages the MoR function while internal readiness is built.</p>
+        </div>
+      </div>
+      <div class="sd-columns">
+        <div class="sd-col advantages">
+          <h4>Key Advantages</h4>
+          <ul>
+            <li>Full direct channel governance: Champion controls what it sells, where, and how — with real-time data visibility</li>
+            <li>Complete first-party data ownership across all channels</li>
+            <li>Progressive build of genuine internal marketplace and e-commerce expertise</li>
+            <li>Cross-channel data synergies enable smarter, faster commercial decisions</li>
+            <li>No proprietary warehouse required — ZEOS handles EU fulfillment complexity</li>
+          </ul>
+        </div>
+        <div class="sd-col risks">
+          <h4>Key Risks &amp; Limitations</h4>
+          <ul>
+            <li>Slower time-to-market: channel activation spread over 1–2 years</li>
+            <li>Significant organizational investment required from day one (channel managers, catalog specialists, advertising)</li>
+            <li>Potential near-zero or negative margins in Year 1–2 until efficiencies are achieved</li>
+            <li>Technology stack integration required (PIM/ERP/channels/ZEOS)</li>
+            <li>ZEOS does not cover the UK — separate logistics solution needed</li>
+            <li>ZEOS dependency risk: no fallback without a parallel 3PL build</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sd-recommendation">
+        <strong>→ Recommended application:</strong> The recommended strategic core model for building a DTC ecosystem on a long-term vision. Advanced discussions with all needed partners are already underway, and internal organizational build is progressing.
+      </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="scenario-detail sd-s4 fade-up" id="detail-s4">
+      <div class="sd-header">
+        <div class="sd-number">S4</div>
+        <div>
+          <h3>Full D2C Ecosystem with Unified Inventory</h3>
+          <p>Champion consolidates B2B and B2C stock into a single pooled inventory managed from its own 3PL infrastructure, serving all channels — marketplaces, e-commerce, and wholesale — through a fully connected fulfillment network.</p>
+        </div>
+      </div>
+      <div class="sd-columns">
+        <div class="sd-col advantages">
+          <h4>Key Advantages</h4>
+          <ul>
+            <li>Maximum stock efficiency: no allocation waste, maximum sell-through across every channel</li>
+            <li>Full strategic control and real-time visibility across all markets and channels</li>
+            <li>Covers both EU and UK with own logistics</li>
+            <li>Highest long-term margin potential once operational efficiencies are reached (~2 years of running)</li>
+            <li>ZEOS/ZFS still usable selectively for cost efficiency in specific markets</li>
+            <li>Maximum scalability: supports unlimited new channel activations without structural redesign</li>
+          </ul>
+        </div>
+        <div class="sd-col risks">
+          <h4>Key Risks &amp; Limitations</h4>
+          <ul>
+            <li>Highest organizational complexity and upfront investment of all four models</li>
+            <li>2–3+ years to full operationalization</li>
+            <li>Centralized logistics may face higher per-unit shipping costs in high-return markets</li>
+            <li>Country-by-country P&L analysis essential before commitment</li>
+            <li>Risk of failure is too high without a proven operational foundation</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sd-recommendation">
+        <strong>→ Recommended application:</strong> The ultimate long-term target architecture. Pursue progressively — starting from the Scenario 3 foundation. No brand should attempt to jump directly to S4 from the current state; build operational maturity first.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. COMPARISON MATRIX -->
+<section id="matrix">
+  <div class="container">
+    <div class="section-tag fade-up">05 — Scenario Comparison</div>
+    <h2 class="section-title fade-up">Head-to-Head Matrix</h2>
+    <p class="section-subtitle fade-up">A high-level comparison across the four scenarios on the dimensions most critical to Champion's decision.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="matrix-wrap fade-up">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th style="min-width:170px;">Dimension</th>
+            <th>S1: Wholesale Partner</th>
+            <th>S2: Full Outsourcing</th>
+            <th>S3: Direct + ZEOS</th>
+            <th>S4: Full Ecosystem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Time to Market</td>
+            <td class="m-good">⚡ Very Fast (6–9 mo)</td>
+            <td class="m-good">⚡ Fast (6–9 mo)</td>
+            <td class="m-warn">🕐 Slow (1–2 yrs)</td>
+            <td class="m-bad">🕐 Slowest (2–3+ yrs)</td>
+          </tr>
+          <tr>
+            <td>Brand Control</td>
+            <td class="m-bad">❌ Limited</td>
+            <td class="m-warn">⚠ Low–Medium</td>
+            <td class="m-good">✅ High</td>
+            <td class="m-good">✅ Full</td>
+          </tr>
+          <tr>
+            <td>Data Visibility</td>
+            <td class="m-bad">❌ Limited</td>
+            <td class="m-bad">❌ Very Limited</td>
+            <td class="m-good">✅ Full</td>
+            <td class="m-good">✅ Full</td>
+          </tr>
+          <tr>
+            <td>Return Risk</td>
+            <td class="m-good">✅ On Partner*</td>
+            <td class="m-bad">❌ On Champion</td>
+            <td class="m-warn">⚠ On Champion</td>
+            <td class="m-warn">⚠ On Champion</td>
+          </tr>
+          <tr>
+            <td>Short-term Margin</td>
+            <td class="m-warn">⚠ Medium</td>
+            <td class="m-warn">⚠ Medium–Low</td>
+            <td class="m-warn">⚠ Low</td>
+            <td class="m-bad">⚠ Negative</td>
+          </tr>
+          <tr>
+            <td>Long-term Margin</td>
+            <td class="m-warn">⚠ Constrained</td>
+            <td class="m-warn">⚠ Constrained</td>
+            <td class="m-good">✅ Medium–High</td>
+            <td class="m-good">✅ High</td>
+          </tr>
+          <tr>
+            <td>Internal Capability Build</td>
+            <td class="m-bad">❌ None</td>
+            <td class="m-bad">❌ None</td>
+            <td class="m-good">✅ Gradual</td>
+            <td class="m-good">✅ Full</td>
+          </tr>
+          <tr>
+            <td>Org/Tech Investment</td>
+            <td class="m-good">✅ Minimal</td>
+            <td class="m-good">✅ Low</td>
+            <td class="m-bad">❌ High</td>
+            <td class="m-bad">❌ Very High</td>
+          </tr>
+          <tr>
+            <td>Strategic Risk (Long-Term)</td>
+            <td class="m-bad">❌ High (dependency)</td>
+            <td class="m-bad">❌ High (dependency)</td>
+            <td class="m-warn">⚠ Medium</td>
+            <td class="m-good">✅ Low</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top: 14px; font-size: 0.76rem; color: var(--muted); font-style: italic;">* Subject to negotiation with the partner</p>
+  </div>
+</section>
+
+<!-- 6. RECOMMENDED PATHS -->
+<section id="paths" class="section-alt">
+  <div class="container">
+    <div class="section-tag fade-up">06 — Recommended Approach</div>
+    <h2 class="section-title fade-up">Two Viable Paths to Scenario 4</h2>
+    <p class="section-subtitle fade-up">Both paths share the same long-term destination (Scenario 4), but differ in how quickly Champion wants to activate top-line growth versus how quickly it wants to build direct governance capabilities.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="paths-grid">
+      <div class="path-card fade-up">
+        <h3>Path 1 — Topline First, Then Build</h3>
+        <div class="path-sub">Speed to Revenue → Progressive Insourcing</div>
+        <p>Activate marketplace channels rapidly via a wholesale or outsourcing partner (S1/S2) for secondary channels with high return risk or low strategic priority. Maintain direct governance on Zalando PP, Zalando Wholesale, and Amazon Vendor.</p>
+        <p>Use the activation period to simultaneously begin building organizational, technological, and logistics infrastructure for direct governance. Progressively migrate channels as readiness allows, targeting Scenario 4 by 2028.</p>
+        <div class="best-if">
+          <strong>Best if:</strong> Short-term top-line is the primary KPI for 2026–2027. Quick activation and maximized revenue without heavy upfront investments, organizational evolutions, and long timings.
+        </div>
+      </div>
+      <div class="path-card recommended fade-up">
+        <div class="path-badge">Strategic Priority</div>
+        <h3>Path 2 — Direct Governance from Day One</h3>
+        <div class="path-sub">Build Capabilities → Accelerate Naturally</div>
+        <p>Begin opening new marketplace channels directly (as merchant of record) as fiscal/financial readiness allows. Activate ZEOS for EU B2C fulfillment; use ESW or equivalent for Champion.com merchant-of-record in 2026, transitioning to full direct selling by 2027.</p>
+        <p>No outsourcing beyond selective, time-bounded use cases. Progress toward Scenario 4 as organization and infrastructure mature.</p>
+        <div class="best-if">
+          <strong>Best if:</strong> Brand control, data ownership, and long-term margin are the primary priorities. Building genuine internal capabilities that compound in value over time.
+        </div>
+      </div>
+    </div>
+
+    <div class="principle-box fade-up">
+      <p>Core principle — in both cases:<br><em>Outsourcing is a bridge, not a destination.</em><br>Brands that own their data, their operations, and their consumer relationships will be structurally better positioned to capture marketplace growth.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7. NEXT STEPS / PERSPECTIVES -->
+<section id="nextsteps">
+  <div class="container">
+    <div class="section-tag fade-up">07 — What To Consider Next</div>
+    <h2 class="section-title fade-up">Key Perspectives for Decision-Making</h2>
+    <p class="section-subtitle fade-up">Defining the path forward requires an integrated assessment across multiple dimensions. These are the critical perspectives that should be evaluated holistically.</p>
+    <div class="section-divider fade-up"></div>
+
+    <div class="perspectives-grid">
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">🎯</div>
+        <h4>Service Level &amp; Best Practices</h4>
+        <p>Benchmark Champion's target SLAs against European marketplace best practices. Define delivery speed, return processing, customer service expectations per channel and market — and assess which model can realistically achieve them.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">📦</div>
+        <h4>Logistics Architecture</h4>
+        <p>Evaluate ZEOS, own 3PL, and hybrid models for EU + UK fulfillment. Assess warehouse location strategy, carrier contracts, stock allocation logic, return flows, and refurbishment capabilities. Country-by-country cost analysis is essential.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">💰</div>
+        <h4>Costs, Investment &amp; P&L Modeling</h4>
+        <p>Build comparative 3-year P&L models across outsourcing and direct governance paths. Include FTE costs, logistics costs, technology investment, partner fees, and return rates. Identify break-even timelines for direct models.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">👥</div>
+        <h4>Organization &amp; Talent</h4>
+        <p>Define the target organizational structure: channel managers, catalog specialists, digital advertising experts, project management. Assess build-vs-buy for each capability. Plan phased hiring aligned with channel activation sequencing.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">⚙️</div>
+        <h4>Processes &amp; Operations</h4>
+        <p>Design end-to-end operational processes for marketplace management: listing creation, pricing governance, promotional planning, stock management, order fulfillment, returns, and customer service. Align with B2B wholesale flows.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">🔗</div>
+        <h4>Technology &amp; Data Infrastructure</h4>
+        <p>Define the target tech architecture: Shopify (or equivalent), PIM, OMS, ERP integrations, middleware connectors, ZEOS integration. Ensure robust data harmonization across all channels for real-time performance analytics and decision-making.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">⏱️</div>
+        <h4>Timeline &amp; Phasing</h4>
+        <p>Build a realistic, sequenced roadmap that respects fiscal/financial constraints (MoR readiness), organizational maturity, and technology development timelines. Define clear milestones and go/no-go gates for each phase.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">🔄</div>
+        <h4>Synergies with Concurrent Projects</h4>
+        <p>Map dependencies and synergies with other ongoing initiatives — Zalando PP expansion, Amazon Seller setup, DTC fulfillment build, Shopify migration, data architecture modernization. Ensure resource alignment and avoid conflicting timelines.</p>
+      </div>
+      <div class="perspective-card fade-up">
+        <div class="perspective-icon">📊</div>
+        <h4>Case Studies &amp; Benchmarks</h4>
+        <p>Draw from real-world case studies of comparable European sport and fashion brand transformations. Learn from brands that have navigated the same evolution — their sequencing decisions, mistakes, and success factors.</p>
+      </div>
+    </div>
+
+    <div class="principle-box fade-up" style="margin-top: 60px;">
+      <p style="font-size: 1.08rem;">ARAD Digital proposes an <em>in-person working session</em> with Champion's leadership team to align on the preferred path and move into concrete planning — bringing senior experts across marketplace operations, D2C logistics, digital technology, and organizational design.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><span class="brand">ARAD Digital</span></p>
+  <p style="margin-top: 6px;">Digital Consultancy. Evolved.</p>
+  <p style="margin-top: 12px;">Confidential — For Champion Internal Use Only</p>
+</footer>
+
+<script>
+// Scroll-triggered fade-in
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Nav scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Active nav link
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(section => {
+    const top = section.offsetTop - 120;
+    if (window.scrollY >= top) current = section.getAttribute('id');
+  });
+  navLinks.forEach(link => {
+    link.classList.remove('active');
+    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
